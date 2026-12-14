@@ -1,0 +1,13 @@
+{
+  "name": "global-south-trade-logistics-mcp",
+  "version": "0.0.1",
+  "type": "module",
+  "description": "Global South Trade, Logistics & Currency Exposure MCP Actor",
+  "main": "src/main.js",
+  "scripts": {
+    "start": "node src/main.js"
+  },
+  "dependencies": {
+    "apify": "^3.2.6"
+  }
+}

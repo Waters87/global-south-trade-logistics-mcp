@@ -1,0 +1,11 @@
+{
+  "actorOutputSchemaVersion": 1,
+  "title": "Global South Trade & Logistics Output",
+  "properties": {
+    "results": {
+      "type": "string",
+      "title": "Country Trade & Logistics Records",
+      "template": "{{links.apiDefaultDatasetUrl}}/items"
+    }
+  }
+}

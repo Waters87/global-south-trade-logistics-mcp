@@ -1,0 +1,26 @@
+{
+  "title": "Global South Trade & Logistics Input",
+  "type": "object",
+  "schemaVersion": 1,
+  "properties": {
+    "countryCodes": {
+      "title": "Country Codes (ISO-2 or ISO-3, Max 40)",
+      "type": "array",
+      "description": "Up to 40 ISO-2 or ISO-3 country codes to evaluate.",
+      "editor": "stringList",
+      "items": {
+        "type": "string"
+      },
+      "default": ["IN", "BR", "ZA", "KE", "VN", "NG", "ID", "MX"]
+    },
+    "lookbackYears": {
+      "title": "Latest Data Window (Years)",
+      "type": "integer",
+      "description": "How many years back to search for the latest official observation.",
+      "default": 3,
+      "minimum": 1,
+      "maximum": 10
+    }
+  },
+  "required": []
+}

@@ -1,0 +1,9 @@
+{
+  "actorSpecification": 1,
+  "name": "global-south-trade-logistics-mcp",
+  "title": "Global South Trade, Logistics & Currency Exposure MCP",
+  "version": "0.0",
+  "dockerfile": "../Dockerfile",
+  "input": "./input_schema.json",
+  "output": "./output_schema.json"
+}

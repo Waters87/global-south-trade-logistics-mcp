@@ -1,47 +1,64 @@
 # Global South Trade, Logistics & Currency Exposure MCP
 
-Query trade openness, merchandise trade share, Logistics Performance Index (LPI) scores, customs clearance proxies, official exchange rates, CPI inflation, and FX reserve import cover across emerging and Global South markets using official **World Bank Open Data APIs**. Built for **Model Context Protocol (MCP)** agents, supply-chain teams, and trade research pipelines.
+Query trade openness, **Logistics Performance Index (LPI)** scores, customs clearance readiness, FX trends, CPI inflation, and import reserve cover across Global South supplier corridors via **World Bank Open Data APIs**.
 
-## Key Features
+Built for AI sourcing agents, supply-chain automation pipelines (n8n, Make, Claude Desktop, Cursor), and cross-border procurement teams comparing alternative manufacturing hubs.
 
-- **Official Trade & Logistics Indicators:** Pulls the latest reported figures across a configurable multi-year lookback window from World Bank Open Data (`NE.TRD.GNFS.ZS`, `TG.VAL.TOTL.GD.ZS`, `LP.LPI.OVRL.XQ`, `LP.LPI.CUST.XQ`, `PA.NUS.FCRF`, `FP.CPI.TOTL.ZG`, `FI.RES.TOTL.MO`).
-- **Composite Trade Friction Scoring & Ranking:** Computes a deterministic `0–100` `tradeFrictionScore` (`Low`, `Moderate`, or `Elevated` tier), flags threshold breaches in `riskSignals`, and ranks requested economies by corridor readiness (`corridorReadinessRank`).
-- **Batch Multi-Country Execution:** Evaluates up to **40 countries** (`ISO-2` or `ISO-3` codes) in a single lightweight run at **128 MB RAM** with zero browser or proxy overhead.
-- **MCP-Ready Output:** Writes clean, structured JSON records directly to the default dataset for seamless integration with Claude Desktop, Cursor, and custom agent workflows.
+## Metrics Covered
+* **Logistics & Customs Readiness:** World Bank LPI overall score and customs clearance efficiency sub-score.
+* **Trade Integration:** Merchandise trade openness (% of GDP) and export concentration indicators.
+* **Currency & Price Stability:** Official exchange rate movement, CPI inflation (%), and reserve adequacy (months of imports).
+* **Corridor Readiness Ranking:** Automated relative ranking across requested supplier countries.
 
-## Input Parameters
-
-| Field | Type | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `countryCodes` | `string[]` | `["IN", "BR", "ZA", "KE", "VN", "NG", "ID", "MX"]` | List of ISO-2 or ISO-3 country codes (up to 40 per run). |
-| `lookbackYears` | `integer` | `3` | Number of years to search backward for the latest reported official figure (minimum 5-year window applied automatically for periodic LPI series). |
-
-## Sample Output
+## Quick MCP Setup (Claude Desktop / Cursor)
 
 ```json
 {
-  "iso3": "VNM",
-  "countryName": "Viet Nam",
-  "tradePctGdp": 165.42,
-  "tradeYear": 2024,
-  "merchandiseTradePctGdp": 152.18,
-  "lpiOverall": 3.3,
-  "lpiCustoms": 3.1,
-  "lpiYear": 2023,
-  "officialFxPerUsd": 24150.5,
-  "fxYear": 2024,
-  "inflationCpiPct": 3.63,
-  "inflationYear": 2024,
-  "reservesMonthsImports": 3.4,
-  "reservesYear": 2024,
-  "sources": [
-    "World Bank Open Data API"
-  ],
-  "tradeFrictionScore": 29,
-  "tradeFrictionTier": "Low",
+  "mcpServers": {
+    "global-south-trade-logistics": {
+      "url": "[https://mcp.apify.com/?actors=honey_branchlet/global-south-trade-logistics-mcp](https://mcp.apify.com/?actors=honey_branchlet/global-south-trade-logistics-mcp)",
+      "headers": {
+        "Authorization": "Bearer YOUR_APIFY_API_TOKEN"
+      }
+    }
+  }
+}
+```
+
+## Example Input
+
+```json
+{
+  "countries": ["IND", "VNM", "IDN", "KEN", "MEX"]
+}
+```
+
+## Example Output
+
+```json
+{
+  "countryCode": "VNM",
+  "countryName": "Vietnam",
+  "lpiOverallScore": 3.3,
+  "lpiCustomsScore": 3.1,
+  "tradeOpennessPctGdp": 165.42,
+  "cpiInflationPct": 3.63,
   "riskSignals": [
     "Contained CPI inflation (3.63%)",
     "High trade openness (165.42% of GDP)"
   ],
   "corridorReadinessRank": 1
 }
+```
+
+## Pricing & Attribution
+* **Pay-Per-Event:** `$0.015` per country corridor record returned (first **15 records free** per run).
+* **Data Source:** World Bank Open Data API (CC BY 4.0). LPI and macro series reflect the latest published World Bank benchmark releases.
+
+---
+
+## Related Global South MCP Tools
+
+* **[Global South Multi-Origin Landed Cost & Preferential Tariff MCP](https://apify.com/honey_branchlet/global-south-landed-cost-mcp)** — Batch UK/US tariff, preferential duty, and VAT comparison across Global South supplier markets.
+* **[Global South Sovereign & Macro Risk MCP](https://apify.com/honey_branchlet/global-south-macro-risk-mcp)** — Sovereign debt, FX volatility, CPI inflation, and reserve adequacy screening via World Bank APIs.
+* **[Global South Trade, Logistics & Currency Exposure MCP](https://apify.com/honey_branchlet/global-south-trade-logistics-mcp)** — Logistics Performance Index (LPI), customs readiness, trade openness, and FX exposure metrics.
